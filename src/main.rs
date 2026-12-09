@@ -664,3 +664,271 @@ fn test_trait_can_say_hello() {
     println!("{}", person.hello());
     println!("{}", person.say_hello_to("Anton"));
 }
+
+struct Point<T> {
+    x: T,
+    y: T,
+}
+
+impl<T> Point<T> {
+    fn get_x(&self) -> &T {
+        &self.x
+    }
+
+    fn get_y(&self) -> &T {
+        &self.y
+    }
+}
+
+#[test]
+fn test_generic_struct() {
+    let point1: Point<i32> = Point { x: 10, y: 20 };
+    println!("Point 1: ({}, {})", point1.x, point1.y);
+
+    let point2: Point<f64> = Point { x: 10.5, y: 20.5 };
+    println!("Point 2: ({}, {})", point2.x, point2.y);
+
+    let point3: Point<String> = Point { x: String::from("10"), y: String::from("20") };
+    println!("Point 3: ({}, {})", point3.x, point3.y);
+}
+
+fn min<T: PartialOrd>(a: T, b: T) -> T {
+    if a < b {
+        a
+    } else {
+        b
+    }
+}
+
+#[test]
+fn test_generic_function() {
+    let a: i32 = 10;
+    let b: i32 = 20;
+    println!("Min of {} and {} is {}", a, b, min::<i32>(a, b));
+}
+
+#[test]
+fn test_generic_method() {
+    let point1: Point<i32> = Point { x: 10, y: 20 };
+    println!("Point 1: ({}, {})", point1.get_x(), point1.get_y());
+
+    let point2: Point<f64> = Point { x: 10.5, y: 20.5 };
+    println!("Point 2: ({}, {})", point2.get_x(), point2.get_y());
+
+    let point3: Point<String> = Point { x: String::from("10"), y: String::from("20") };
+    println!("Point 3: ({}, {})", point3.get_x(), point3.get_y());
+}
+
+use core::ops::Add;
+use std::collections::VecDeque;
+
+struct Apple {
+    quantity: u32,
+}
+
+impl Add for Apple {
+    type Output = Apple;
+
+    fn add(self, other: Apple) -> Apple {
+        Apple {
+            quantity: self.quantity + other.quantity,
+        }
+    }
+}
+
+#[test]
+fn test_operator_overloading() {
+    let apple1: Apple = Apple { quantity: 10 };
+    let apple2: Apple = Apple { quantity: 20 };
+    let apple3: Apple = apple1 + apple2;
+    println!("Total quantity of apples: {}", apple3.quantity);
+}
+
+fn double(value: Option<i32>) -> Option<i32> {
+    match value {
+        Some(v) => Some(v * 2),
+        None => None,
+    }
+}
+
+#[test]
+fn test_option() {
+    println!("{:?}", double(Some(10)));
+    println!("{:?}", double(None));
+}
+
+impl PartialEq for Apple {
+    fn eq(&self, other: &Self) -> bool {
+        self.quantity == other.quantity
+    }
+}
+
+impl PartialOrd for Apple {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        self.quantity.partial_cmp(&other.quantity)
+    }
+}
+
+#[test]
+fn test_comparison() {
+    let apple1: Apple = Apple { quantity: 10 };
+    let apple2: Apple = Apple { quantity: 20 };
+
+    println!("Apple 1 == Apple 2: {}", apple1 == apple2);
+    println!("Apple 1 < Apple 2: {}", apple1 < apple2);
+    println!("Apple 1 > Apple 2: {}", apple1 > apple2);
+}
+
+#[test]
+fn test_string_manipulation() {
+    let name: String = String::from("Yusril Aprial");
+    let upper: String = name.to_uppercase();
+    let lower: String = name.to_lowercase();
+    let replaced: String = name.replace("Yusril", "Anton");
+    println!("Original: {}", name);
+    println!("Uppercase: {}", upper);
+    println!("Lowercase: {}", lower);
+    println!("Replaced: {}", replaced);
+    println!("Length: {}", name.len());
+    println!("Capacity: {}", name.capacity());
+    println!("Is empty: {}", name.is_empty());
+}
+
+#[test]
+fn test_closure() {
+    let add = |a: i32, b: i32| -> i32 { a + b };
+    let result = add(10, 20);
+    println!("Result: {}", result);
+
+    let multiply = |a: i32, b: i32| a * b;
+    let result2 = multiply(10, 20);
+    println!("Result2: {}", result2);
+}
+
+#[test]
+fn test_vector() {
+    let mut numbers: Vec<i32> = Vec::new();
+    numbers.push(10);
+    numbers.push(20);
+    numbers.push(30);
+    println!("Numbers: {:?}", numbers);
+
+    for number in &numbers {
+        println!("Number: {}", number);
+    }
+
+    numbers.pop();
+    println!("Numbers after pop: {:?}", numbers);
+}
+
+#[test]
+fn test_vector_deque() {
+    let mut numbers: VecDeque<i32> = VecDeque::new();
+    numbers.push_back(10);
+    numbers.push_back(20);
+    numbers.push_back(30);
+    println!("Numbers: {:?}", numbers);
+
+    for number in &numbers {
+        println!("Number: {}", number);
+    }
+
+    numbers.pop_front();
+    println!("Numbers after pop_front: {:?}", numbers);
+}
+
+#[test]
+fn test_linked_list() {
+    let mut numbers: std::collections::LinkedList<i32> = std::collections::LinkedList::new();
+    numbers.push_back(10);
+    numbers.push_back(20);
+    numbers.push_back(30);
+    println!("Numbers: {:?}", numbers);
+
+    for number in &numbers {
+        println!("Number: {}", number);
+    }
+
+    numbers.pop_front();
+    println!("Numbers after pop_front: {:?}", numbers);
+}
+
+#[test]
+fn test_hash_map() {
+    let mut scores: std::collections::HashMap<String, i32> = std::collections::HashMap::new();
+
+    scores.insert(String::from("Yusril"), 90);
+    scores.insert(String::from("Aprial"), 80);
+    println!("Scores: {:?}", scores);
+    println!("Yusril's score: {}", scores.get("Yusril").unwrap_or(&0));
+    println!("Aprial's score: {}", scores.get("Aprial").unwrap_or(&0));
+    println!("Total scores: {}", scores.values().sum::<i32>());
+    println!("Number of scores: {}", scores.len());
+
+    scores.remove("Yusril");
+    println!("Scores after removing Yusril: {:?}", scores);
+    println!("Is Yusril in the map? {}", scores.contains_key("Yusril"));
+    println!("Is Aprial in the map? {}", scores.contains_key("Aprial"));
+}
+
+#[test]
+fn test_binary_tree() {
+    let mut tree: std::collections::BTreeMap<i32, String> = std::collections::BTreeMap::new();
+
+    tree.insert(3, String::from("Three"));
+    tree.insert(1, String::from("One"));
+    tree.insert(2, String::from("Two"));
+    println!("Tree: {:?}", tree);
+
+    for (key, value) in &tree {
+        println!("Key: {}, Value: {}", key, value);
+    }
+
+    tree.remove(&2);
+    println!("Tree after removing key 2: {:?}", tree);
+}
+
+#[test]
+fn test_hash_set() {
+    let mut set: std::collections::HashSet<i32> = std::collections::HashSet::new();
+
+    set.insert(10);
+    set.insert(20);
+    set.insert(30);
+    println!("Set: {:?}", set);
+
+    for value in &set {
+        println!("Value: {}", value);
+    }
+
+    set.remove(&20);
+    println!("Set after removing 20: {:?}", set);
+}
+
+#[test]
+fn test_btree_set() {
+    let mut set: std::collections::BTreeSet<i32> = std::collections::BTreeSet::new();
+
+    set.insert(10);
+    set.insert(20);
+    set.insert(30);
+    println!("Set: {:?}", set);
+
+    for value in &set {
+        println!("Value: {}", value);
+    }
+
+    set.remove(&20);
+    println!("Set after removing 20: {:?}", set);
+}
+
+#[test]
+fn test_iterator() {
+    let numbers: Vec<i32> = vec![10, 20, 30, 40, 50];
+
+    let mut iter = numbers.iter();
+
+    while let Some(number) = iter.next() {
+        println!("Number: {}", number);
+    }
+}
